@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karhutla Command Center</title><meta name="description" content="Dashboard sistem mitigasi kebakaran lahan gambut berbasis IoT.">
+<style>
+:root{--bg:#e9ede6;--card:#fbfcf9;--ink:#1c241d;--mut:#566257;--line:#c5ccc0;--st:#687269}
+@media(prefers-color-scheme:dark){:root{--bg:#151a15;--card:#1f261f;--ink:#e6ece3;--mut:#a2ae9f;--line:#3a453a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:#1f2b22;color:#e6ece3;padding:20px}aside a{display:block;color:inherit;text-decoration:none;padding:7px 0}aside p{font-size:.85rem;opacity:.75;margin-top:28px}
+main{padding:24px;max-width:1000px;width:100%}h1{margin:0;font-size:1.7rem}h2{font-size:1.05rem;margin:0}small,.mut{color:var(--mut)}
+section{margin-top:22px;scroll-margin-top:12px}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+#status{border-left:12px solid var(--st)}#status strong{display:block;font-size:2rem;color:var(--st);line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.val{font-size:2.4rem;font-variant-numeric:tabular-nums}
+button{font:inherit;padding:10px 16px;margin:8px 8px 0 0;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button.aktif{background:var(--ink);color:var(--bg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0 0;overflow-wrap:anywhere}dd{margin:0}
+@media(max-width:700px){.app{grid-template-columns:1fr}aside{padding:12px 20px}aside a{display:inline-block;margin-right:14px}aside p{display:none}main{padding:16px}}
+</style></head><body><div class="app">
+<aside><h2>KARHUTLA<br>Command Center</h2><nav><a href="#ringkasan">Ringkasan</a><a href="#sensor">Data sensor</a><a href="#kontrol">Kontrol pompa</a><a href="#perangkat">Koneksi perangkat</a></nav>
+<p>Pastikan perangkat IoT terhubung sebelum mengirim perintah pompa.</p></aside>
+<main>
+<section id="ringkasan" style="margin:0"><h1>Ringkasan kondisi lahan</h1><div class="mut">Pantau sensor dan kendalikan mitigasi secara real-time. Pembaruan terakhir: <span class="waktu">belum ada</span></div></section>
+<section id="status" class="box" aria-live="polite"><small>Status area</small><strong id="stJudul">Menunggu data</strong><span id="stKet">Status akan diperbarui saat data sensor diterima.</span></section>
+<section id="sensor" class="grid">
+<div class="box"><h2>Suhu tanah</h2><small>Sensor DS18B20</small><div class="val"><span id="suhu">--</span> °C</div></div>
+<div class="box"><h2>Kelembaban tanah</h2><small>ADC 0–4095, makin besar makin kering</small><div class="val" id="kelembaban">--</div></div>
+<div class="box"><h2>Gas karbon monoksida</h2><small>Sensor MQ-7, nilai ADC (bukan PPM)</small><div class="val" id="co_gas">--</div></div>
+<div class="box"><h2>Udara</h2><small>Sensor BME/BMP280</small><div class="val"><span id="suhu_udara">--</span> °C</div><small><span id="tekanan">--</span> hPa</small></div>
+</section>
+<section id="kontrol" class="box"><h2>Kontrol pompa</h2><div id="pompa" class="mut">Menunggu koneksi</div>
+<button data-cmd="MANUAL_ON" disabled>Nyalakan pompa paksa</button><button data-cmd="MANUAL_OFF" disabled>Matikan pompa</button><button data-cmd="AUTO" disabled>Mode otomatis</button>
+<p class="mut">Perintah dikirim langsung ke perangkat melalui MQTT. Pastikan kondisi lapangan aman.</p></section>
+<section id="perangkat" class="box"><h2>Koneksi perangkat</h2><dl><dt>Broker MQTT</dt><dd id="broker">Belum dikonfigurasi</dd><dt>Perangkat</dt><dd id="alat">Belum ada kabar</dd><dt>Topik sensor</dt><dd>karhutla/sensor_data</dd><dt>Pembaruan data</dt><dd class="waktu">belum ada</dd></dl></section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
